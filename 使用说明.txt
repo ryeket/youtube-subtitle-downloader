@@ -1,0 +1,98 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  YouTube 频道字幕下载器 — 使用说明
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 准备工作（只需做一次）
+──────────────────────────
+1. 安装 Python 3.8 或更高版本
+   下载地址: https://www.python.org/downloads/
+   安装时务必勾选 ☑ "Add Python to PATH"
+
+2. 安装 yt-dlp（字幕下载核心工具）
+   按 Win+R，输入 cmd 回车，在黑色窗口里输入：
+   pip install yt-dlp
+
+   看到 "Successfully installed" 就说明装好了。
+
+
+🚀 下载字幕（两种方式）
+──────────────────────────
+
+【方式一】双击 启动.bat（最简单）
+  1. 双击 "启动.bat"
+  2. 粘贴 YouTube 频道链接，回车
+  3. 等待下载完成
+  4. 字幕在 yt_subs 文件夹里
+
+【方式二】命令行（更灵活）
+  打开命令行（Win+R → cmd），进入本目录：
+
+  基本用法:
+    python download_subs.py "频道URL"
+
+  高级选项:
+    python download_subs.py "URL" --langs en zh-Hans
+        指定下载语言（英语 + 简体中文）
+
+    python download_subs.py "URL" --max-videos 100
+        只下载最近 100 个视频
+
+    python download_subs.py "URL" --delay 30
+        视频间隔 30 秒（默认 60 秒，太小可能被限流）
+
+    python download_subs.py "URL" --cookiefrom-browser chrome
+        从 Chrome 读取登录 cookie（部分视频需要）
+
+
+📁 输出说明
+──────────────────────────
+下载的字幕保存在 yt_subs 文件夹，结构如下：
+
+  yt_subs/
+  └── 频道名称/
+      ├── 2024-01-15 - 视频标题 - 频道名 [en].txt    ← 英语字幕
+      ├── 2024-01-15 - 视频标题 - 频道名 [zh-Hans].txt ← 中文字幕
+      └── ...
+
+每个 .txt 文件都是纯文本格式，去掉了时间戳和序号，
+可以直接复制到 Word、翻译软件、或 AI 工具中使用。
+
+
+🔄 断点续传
+──────────────────────────
+重复运行同一个频道不会重复下载已有的字幕。
+每次运行只下载新增的视频，可以放心反复运行。
+
+
+🌐 关于网络
+──────────────────────────
+- 国内用户可能需要科学上网才能访问 YouTube
+- 如果遇到 "429" 或限流错误，说明请求太频繁，
+  可以加大 --delay 参数（如 --delay 120）
+- 默认不需要登录，如果遇到 "Sign in" 提示，
+  可以加 --cookiefrom-browser chrome 从浏览器读 cookie
+
+
+❓ 常见问题
+──────────────────────────
+Q: 提示 "No module named yt_dlp"
+A: 说明没装 yt-dlp，打开 cmd 运行 pip install yt-dlp
+
+Q: 提示 "No module named yt_dlp" 但明明装过
+A: 可能装了多个 Python，在 cmd 里运行:
+   python -m pip install yt-dlp
+
+Q: 下载速度很慢
+A: 每个视频间隔 60 秒是为了避免被 YouTube 限流。
+   可以试 --delay 30，但不建议低于 30 秒。
+
+Q: 有些视频没有字幕
+A: 正常，不是所有视频都有字幕。程序会显示 [无字幕]
+   并自动跳过。
+
+Q: 想下载更多语言
+A: 用 --langs 参数指定，例如:
+   --langs en ja ko zh-Hans （英语 日语 韩语 中文）
+
+Q: 输出文件在哪？
+A: 程序所在目录下的 yt_subs/频道名/ 文件夹里。

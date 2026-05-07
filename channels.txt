@@ -1,0 +1,41 @@
+# ==== YouTube 字幕下载频道列表 ====
+# 每行一个频道 URL，# 开头是注释（频道名称）。
+# 程序运行完后会自动标记 [OK]/[FAIL]，重复运行只下新增视频。
+#
+# 下面是一些人气博主示例，按自己需要增删即可。
+
+# ==== 科普 / 教育 ====
+# TED
+https://www.youtube.com/@TED --langs en zh-Hans
+# TED-Ed
+https://www.youtube.com/@TEDEd --langs en zh-Hans
+# Kurzgesagt – In a Nutshell
+https://www.youtube.com/@kurzgesagt --langs en
+# Veritasium
+https://www.youtube.com/@veritasium --langs en
+# Vsauce
+https://www.youtube.com/@Vsauce --langs en
+# CrashCourse
+https://www.youtube.com/@crashcourse --langs en
+
+# ==== 科技 / 工程 ====
+# Mark Rober
+https://www.youtube.com/@MarkRober --langs en
+# Marques Brownlee (MKBHD)
+https://www.youtube.com/@mkbhd --langs en
+# Linus Tech Tips
+https://www.youtube.com/@LinusTechTips --langs en
+
+# ==== 新闻 / 纪实 ====
+# Vox
+https://www.youtube.com/@Vox --langs en
+# BBC News
+https://www.youtube.com/@BBCNews --langs en
+# National Geographic
+https://www.youtube.com/@NatGeo --langs en
+
+# ==== 生活方式 / 访谈 ====
+# Lex Fridman
+https://www.youtube.com/@lexfridman --langs en
+# Ali Abdaal
+https://www.youtube.com/@aliabdaal --langs en
